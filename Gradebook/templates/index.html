@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta charset="UTF-8">
+    <title>Grade Portal</title>
+</head>
+
+
+
+<body>
+    <header>
+        <h1>Gradebook</h1>
+        <p>Track student performance with ease</p>
+    </header>
+    <!--Grade Portal Submission Form-->
+    <form action="/add" method="POST">
+        <input type="text" name="name" placeholder="Student name" required/>
+        <input type="text" name="grades" placeholder="90, 85, 78" required/>
+        <button type="submit">Add Student</button>
+    </form>
+
+    <!--Displays students in a table - Junja2 -->
+    <table>
+    <tr>
+        <th>Name</th>
+        <th>Grades</th>
+        <th>Average</th>
+        <th>Letter</th>
+        <th>Action</th>
+    </tr>
+
+    {% for student in students %}
+    <tr>
+        <td>{{ student.name }}</td>
+        <td>{{ student.grades }}</td>
+        <td>{{ student.average }}</td>
+        <td class="grade-{{ student.letter | lower }}">{{ student.letter }}</td>
+        <td><a href="/delete/{{ loop.index0 }}">Delete</a></td>
+    </tr>
+    {% endfor %}
+
+    </table>
+
+</body>
+
