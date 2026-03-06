@@ -88,6 +88,14 @@ http://127.0.0.1:5000
 
 ---
 
+# Demo
+![CleanShot 2026-03-05 at 18 41 26](https://github.com/user-attachments/assets/d3946996-7306-421f-9e8f-69180d72edd4)
+
+
+
+
+
+
 ## 🧠 What I Learned
 
 - 🌐 **Flask & Routing** — How to create routes with `@app.route()`, handle GET and POST requests, and use `redirect()` and `url_for()` to navigate between pages
